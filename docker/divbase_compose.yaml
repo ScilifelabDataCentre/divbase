@@ -11,7 +11,7 @@ networks:
     driver: bridge
 services:
   rabbitmq:
-    image: "rabbitmq:4.4.1-management-alpine@sha256:ad4bab5e9f3a2651ef2e0533721e5a52864e884e27986c4e02967ebd7e96f387"
+    image: "rabbitmq:4.4.1-management-alpine@sha256:74a59d9520d8b80f11871ba942e8a63645050b6500b5b74c22475c91ac4ad089"
     healthcheck:
       test: ["CMD", "rabbitmqctl", "status"]
       interval: 5s
@@ -243,7 +243,7 @@ services:
       - POSTGRES_PASSWORD=badpassword
     networks: *internal-network
   mailpit:
-    image: axllent/mailpit:v1.34@sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e
+    image: axllent/mailpit:v1.34@sha256:1c0beb8db617aa61841cfcbb166529a6c246f606059038e3b0bf08d609fbfb3d
     ports:
       - "1025:1025"  # SMTP port
       - "8025:8025"  # Web UI 
