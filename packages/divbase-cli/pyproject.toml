@@ -10,7 +10,7 @@ requires-python = ">=3.12"
 dependencies = [
     "typer==0.29.2",
     "keyring==25.7.0",
-    "divbase-lib==0.1.6",
+    "divbase-lib==0.1.8",
 ]
 dynamic = ["version"]
 
