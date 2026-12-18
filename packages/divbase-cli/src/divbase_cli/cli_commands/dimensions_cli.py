@@ -174,7 +174,9 @@ def show_dimensions_index(
         method="GET",
         divbase_base_url=project_config.divbase_url,
         api_route=f"v1/vcf-dimensions/projects/{project_config.name}",
+        timeout=60,  # Response holds every file's dimensions (scaffolds, samples) and grows with project size.
     )
+    # TODO: server side should filter out scaffolds and samples requested, not client side.
     vcf_dimensions_data = DimensionsShowResult(**response.json())
 
     dimensions_info = _format_api_response_for_display_in_terminal(vcf_dimensions_data)
